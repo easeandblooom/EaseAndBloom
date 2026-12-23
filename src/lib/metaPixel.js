@@ -5,13 +5,18 @@
 // because it cannot respect consent.
 
 export const META_PIXEL_ID = "1671417901375551";
-export const CONSENT_KEY = "eb_ad_cookies_consent";
+// One choice covers Meta and TikTok.
+export const CONSENT_KEY = "eb_ad_cookies_consent_v2";
+// The earlier choice, asked about Meta only.
+const META_ONLY_CONSENT_KEY = "eb_ad_cookies_consent";
 export const OPEN_COOKIE_SETTINGS_EVENT = "eb:open-cookie-settings";
 
 export function getConsent() {
   try {
     const value = window.localStorage.getItem(CONSENT_KEY);
-    return value === "granted" || value === "denied" ? value : null;
+    if (value === "granted" || value === "denied") return value;
+    // An earlier "no" still counts. An earlier "yes" was for Meta only, so ask again.
+    return window.localStorage.getItem(META_ONLY_CONSENT_KEY) === "denied" ? "denied" : null;
   } catch {
     return null;
   }
