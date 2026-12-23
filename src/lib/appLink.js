@@ -1,5 +1,5 @@
-// Links to the web app carry ad-attribution parameters (fbclid, utm_*) from
-// the visitor's landing URL, so Meta can attribute app sign-ups to adverts.
+// Links to the web app carry ad-attribution parameters (fbclid, ttclid, utm_*)
+// from the visitor's landing URL, so Meta and TikTok can attribute app sign-ups to adverts.
 //
 // The parameters are captured once when the site loads and kept in memory
 // only (nothing is stored on the device), so they survive client-side
@@ -7,9 +7,11 @@
 
 import { WEB_APP_URL } from "../config/constants";
 import { trackLead } from "./metaPixel";
+import { trackTikTokJoinClick } from "./tiktokPixel";
 
 const ATTRIBUTION_PARAMS = [
   "fbclid",
+  "ttclid",
   "utm_source",
   "utm_medium",
   "utm_campaign",
@@ -42,8 +44,9 @@ export function appLinkHref(base = WEB_APP_URL) {
   }
 }
 
-// onClick handler for "Join" buttons: records a Lead (only if the visitor
-// allowed the Meta cookie) and lets the link open normally.
+// onClick handler for "Join" buttons: records the click (only if the visitor
+// allowed advert cookies) and lets the link open normally.
 export function onAppLinkClick() {
   trackLead();
+  trackTikTokJoinClick();
 }

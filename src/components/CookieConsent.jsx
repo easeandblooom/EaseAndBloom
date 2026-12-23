@@ -8,23 +8,26 @@ import {
   setConsent,
   trackPageView,
 } from "../lib/metaPixel";
+import { revokeTikTokPixel, trackTikTokPageView } from "../lib/tiktokPixel";
 import { PRIVACY_POLICY_URL } from "../config/constants";
 
-// Cookie banner + consent-gated Meta Pixel loader. Must render inside the router.
+// Cookie banner + consent-gated Meta and TikTok Pixel loader. Must render inside the router.
 export default function CookieConsent() {
   const location = useLocation();
   const [consent, setConsentState] = useState(getConsent);
   const [open, setOpen] = useState(() => getConsent() === null);
   const [showDetails, setShowDetails] = useState(false);
 
-  // Load the pixel only once the visitor has said yes.
+  // Load the Meta pixel only once the visitor has said yes.
   useEffect(() => {
     if (consent === "granted") loadMetaPixel();
   }, [consent]);
 
   // Manual PageView on first load (after consent) and on every route change.
   useEffect(() => {
-    if (consent === "granted") trackPageView();
+    if (consent !== "granted") return;
+    trackPageView();
+    trackTikTokPageView();
   }, [consent, location.pathname]);
 
   // "Cookie settings" in the footer reopens the banner.
@@ -35,7 +38,10 @@ export default function CookieConsent() {
   }, []);
 
   const choose = (value) => {
-    if (value === "denied" && consent === "granted") revokeMetaPixel();
+    if (value === "denied" && consent === "granted") {
+      revokeMetaPixel();
+      revokeTikTokPixel();
+    }
     setConsent(value);
     setConsentState(value);
     setOpen(false);
@@ -52,14 +58,14 @@ export default function CookieConsent() {
     >
       <p className="text-[15px] leading-relaxed text-gray-800">
         <span className="font-semibold text-purple-900">Help us reach more women? 🌸</span>{" "}
-        With your OK, we use a Meta (Facebook) cookie to see which of our adverts bring people here.
+        With your OK, we use Meta (Facebook) and TikTok cookies to see which of our adverts bring people here.
       </p>
 
       {showDetails ? (
         <p className="mt-3 text-sm leading-relaxed text-gray-600">
-          If you allow it, Meta&apos;s pixel records which pages of this site you view and whether you
-          click through to join the community, so we can tell which adverts work. It doesn&apos;t
-          collect anything you type here. Say no and nothing from Meta loads. You can change your mind any time
+          If you allow them, Meta and TikTok record which pages of this site you view and whether you
+          click through to join the community, so we can tell which adverts work. They don&apos;t
+          collect anything you type here. Say no and nothing from Meta or TikTok loads. You can change your mind any time
           with &ldquo;Cookie settings&rdquo; at the bottom of every page.{" "}
           <a
             href={PRIVACY_POLICY_URL}
@@ -76,7 +82,7 @@ export default function CookieConsent() {
           onClick={() => setShowDetails(true)}
           className="mt-2 text-sm font-medium text-pink-600 underline underline-offset-2 hover:text-pink-700"
         >
-          What does this cookie do?
+          What do these cookies do?
         </button>
       )}
 
