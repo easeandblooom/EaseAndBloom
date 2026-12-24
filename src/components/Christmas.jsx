@@ -31,7 +31,7 @@ export function SantaHat({ className = "" }) {
   );
 }
 
-// Falling snow over the page. Clicks pass straight through.
+// A short snowfall when the site opens. Clicks pass straight through.
 export function Snowfall() {
   const on = useSnowOn() && canSnow();
   const canvas = useRef(null);
@@ -42,13 +42,13 @@ export function Snowfall() {
   return <canvas ref={canvas} aria-hidden="true" className="fixed inset-0 w-full h-full pointer-events-none z-[45]" />;
 }
 
-// Footer link to stop or restart the snow. Only there during the season.
+// Footer link to turn the snow off or play it again. Only there during the season.
 export function SnowToggle({ className = "" }) {
   const on = useSnowOn();
   if (!canSnow()) return null;
   return (
     <button type="button" onClick={() => setSnowOn(!on)} className={className}>
-      {on ? "Stop the snow" : "Let it snow"}
+      {on ? "Turn off the snow" : "Let it snow"}
     </button>
   );
 }
