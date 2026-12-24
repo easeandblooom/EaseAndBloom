@@ -5,6 +5,7 @@ import AnimatedRoutes from './components/AnimatedRoutes';
 import { useState, useEffect } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import CookieConsent from './components/CookieConsent';
+import { Snowfall } from './components/Christmas';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -23,6 +24,7 @@ function App() {
       <div className="App">
         <AnimatedRoutes />
         <CookieConsent />
+        <Snowfall />
         
         {/* Toast notifications */}
         <Toaster

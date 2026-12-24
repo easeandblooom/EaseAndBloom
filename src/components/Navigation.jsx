@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "/E&BlogoPink.png";
+import { SantaHat } from "./Christmas";
 import { appLinkHref, onAppLinkClick } from "../lib/appLink";
 
 export default function Navigation() {
@@ -68,11 +69,10 @@ export default function Navigation() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8 flex items-center justify-between min-h-[68px]">
           {/* Logo / Brand */}
           <Link to="/" className="flex items-center gap-2.5 cursor-pointer group flex-shrink-0">
-            <img
-              src={logo}
-              alt="Ease & Bloom Logo"
-              className="w-8 h-8 sm:w-9 sm:h-9 group-hover:scale-105 transition-transform duration-200"
-            />
+            <span className="relative block w-8 h-8 sm:w-9 sm:h-9 group-hover:scale-105 transition-transform duration-200">
+              <img src={logo} alt="Ease & Bloom Logo" className="w-full h-full" />
+              <SantaHat className="w-[46%] left-[30%] -top-[17%]" />
+            </span>
             <span
               className={`font-semibold text-lg sm:text-[18px] transition-colors ${
                 isSolid ? "text-[#0f172a]" : "text-white"

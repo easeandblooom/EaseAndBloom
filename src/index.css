@@ -113,3 +113,18 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
+
+/* Christmas: the Santa hat on the logo sways gently (see christmas.js) */
+@keyframes santa-sway {
+  0%, 100% { rotate: 10deg; }
+  50% { rotate: 17deg; }
+}
+@keyframes santa-pom {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+.santa-hat { rotate: 10deg; transform-origin: 50% 90%; animation: santa-sway 2.4s ease-in-out infinite; overflow: visible; }
+.santa-pom { animation: santa-pom 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .santa-hat, .santa-pom { animation: none; }
+}
