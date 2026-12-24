@@ -35,6 +35,12 @@ export function setSnowOn(on) {
 const COLORS = ["#F79BD3", "#B9A5F5", "#93C5F5"];
 const SPRITE = 64;
 
+/** The snow is a short welcome, not a constant distraction */
+const SNOW_SECONDS = 10;
+const FADE_SECONDS = 3;
+/** Coming back after this long counts as opening the app again */
+const REOPEN_AFTER_MS = 30 * 60 * 1000;
+
 function drawSprite(color, star) {
   const c = document.createElement("canvas");
   c.width = c.height = SPRITE;
@@ -62,7 +68,7 @@ function drawSprite(color, star) {
   return c;
 }
 
-/** Starts the snow on a full-screen canvas. Returns a function that stops it. */
+/** Plays a short snowfall on a full-screen canvas. Returns a function that stops it early. */
 export function startSnow(canvas) {
   const g = canvas.getContext("2d");
   if (!g) return () => {};
@@ -77,6 +83,8 @@ export function startSnow(canvas) {
   let pointer = null;
   let frame = 0;
   let last = 0;
+  let elapsed = 0;
+  let hiddenAt = 0;
 
   const newFlake = (y) => {
     const star = Math.random() < 0.6;
@@ -119,9 +127,15 @@ export function startSnow(canvas) {
   };
 
   const tick = (now) => {
+    elapsed += (now - last) / 1000;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     g.clearRect(0, 0, width, height);
+    const strength = Math.min(1, (SNOW_SECONDS + FADE_SECONDS - elapsed) / FADE_SECONDS);
+    if (strength <= 0) {
+      sparks = [];
+      return;
+    }
 
     for (const f of flakes) {
       // Flakes drift out of the way of the mouse
@@ -141,7 +155,7 @@ export function startSnow(canvas) {
       f.x += f.vx * dt;
       f.y += (f.speed + f.vy) * dt;
       if (f.y > height + 30 || f.x < -60 || f.x > width + 60) Object.assign(f, newFlake(-30));
-      draw(f, 0.75);
+      draw(f, 0.75 * strength);
     }
 
     sparks = sparks.filter((s) => (s.life = (s.life ?? 0) - dt) > 0);
@@ -150,13 +164,16 @@ export function startSnow(canvas) {
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.angle += s.spin * dt;
-      draw(s, Math.min(1, (s.life ?? 0) * 1.6));
+      draw(s, Math.min(1, (s.life ?? 0) * 1.6) * strength);
     }
     frame = requestAnimationFrame(tick);
   };
 
-  // A tap anywhere throws up a little puff of snow
+  const finished = () => elapsed >= SNOW_SECONDS + FADE_SECONDS;
+
+  // While it snows, a tap anywhere throws up a little puff
   const onDown = (e) => {
+    if (finished()) return;
     for (let i = 0; i < 9; i++) {
       const turn = Math.random() * Math.PI * 2;
       const force = 60 + Math.random() * 110;
@@ -179,7 +196,12 @@ export function startSnow(canvas) {
   // Nothing runs while the tab or app is in the background
   const play = () => {
     cancelAnimationFrame(frame);
-    if (document.hidden) return;
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      return;
+    }
+    if (hiddenAt && Date.now() - hiddenAt > REOPEN_AFTER_MS) elapsed = 0;
+    if (finished()) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   };
