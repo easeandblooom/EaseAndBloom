@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaLinkedin } from "react-icons/fa6";
 import logo from "/E&BlogoPink.png";
+import { SantaHat, SnowToggle } from "./Christmas";
 import { openCookieSettings } from "../lib/metaPixel";
 import { PRIVACY_POLICY_URL, TERMS_URL } from "../config/constants";
 
@@ -27,11 +28,10 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-4 group w-fit">
-              <img 
-                src={logo} 
-                alt="Ease & Bloom Logo" 
-                className="w-10 h-10 group-hover:scale-105 transition-transform"
-              />
+              <span className="relative block w-10 h-10 group-hover:scale-105 transition-transform">
+                <img src={logo} alt="Ease & Bloom Logo" className="w-full h-full" />
+                <SantaHat className="w-[46%] left-[30%] -top-[17%]" />
+              </span>
               <span className="text-white font-medium text-2xl tracking-tight">
                 Ease &amp; Bloom
               </span>
@@ -176,6 +176,7 @@ export default function Footer() {
             >
               Cookie settings
             </button>
+            <SnowToggle className="hover:text-white transition-colors" />
           </div>
         </div>
       </div>
