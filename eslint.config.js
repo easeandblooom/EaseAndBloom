@@ -27,12 +27,4 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)' }],
     },
   },
-  {
-    // The admin API is a CommonJS Node app, not browser code.
-    files: ['AdminControl/backend/**/*.js'],
-    languageOptions: {
-      globals: globals.node,
-      sourceType: 'commonjs',
-    },
-  },
 ])
