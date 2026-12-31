@@ -15,6 +15,7 @@ import Analytics from './pages/Analytics';
 import StorySubmission from './pages/StorySubmission';
 import PublicBlogs from './pages/PublicBlogs';
 import WaitlistManagement from './pages/WaitlistManagement';
+import Messages from './pages/Messages';
 
 function App() {
   return (
@@ -65,6 +66,13 @@ function App() {
               <Route path="waitlist" element={
                 <ProtectedRoute requiredPermission="canManageWaitlist">
                   <WaitlistManagement />
+                </ProtectedRoute>
+              } />
+              
+              {/* Website form messages */}
+              <Route path="messages" element={
+                <ProtectedRoute superAdminOnly={true}>
+                  <Messages />
                 </ProtectedRoute>
               } />
               

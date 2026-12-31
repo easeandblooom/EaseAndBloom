@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   UserPlus,
+  Mail,
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -45,6 +46,13 @@ const Sidebar = () => {
       icon: UserPlus,
       current: location.pathname.startsWith('/admin/waitlist'),
       permission: 'canManageWaitlist',
+    },
+    {
+      name: 'Messages',
+      href: '/admin/messages',
+      icon: Mail,
+      current: location.pathname.startsWith('/admin/messages'),
+      superAdminOnly: true,
     },
     {
       name: 'Admins',

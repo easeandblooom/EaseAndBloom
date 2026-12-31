@@ -34,13 +34,35 @@ const createTransporter = () => {
   return nodemailer.createTransport(config);
 };
 
-// Send email function
+// Resend, the same service the app uses. MAIL_FROM must be an address on a domain verified there.
+const sendWithResend = async (to, subject, html, text) => {
+  const reply = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.MAIL_FROM,
+      to: [to],
+      reply_to: 'hello@easeandbloom.org',
+      subject,
+      html,
+      ...(text && { text })
+    })
+  });
+  if (!reply.ok) throw new Error(`Resend replied ${reply.status}`);
+  return reply.json();
+};
+
+// Send email function. Uses Resend once its settings are there, and the older mailbox login until then.
 const sendEmail = async (to, subject, html, text = '') => {
   try {
+    if (process.env.RESEND_API_KEY && process.env.MAIL_FROM) {
+      return await sendWithResend(to, subject, html, text);
+    }
     const transporter = createTransporter();
     
     const mailOptions = {
-      from: `"Ease and Bloom Admin" <${process.env.EMAIL_USER}>`,
+      // Amazon SES sign-in names are not email addresses, so MAIL_FROM is needed there
+      from: process.env.MAIL_FROM || `"Ease and Bloom Admin" <${process.env.EMAIL_USER}>`,
       to,
       subject,
       text,

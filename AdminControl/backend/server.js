@@ -62,6 +62,7 @@ app.use('/api/admins', require('./routes/admins'));
 app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/waitlist', require('./routes/waitlist'));
 app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/forms', require('./routes/forms'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

@@ -140,6 +140,12 @@ export const waitlistAPI = {
   deleteEntry: (id) => api.delete(`/waitlist/${id}`),
 };
 
+// Website form messages (super admins only)
+export const formsAPI = {
+  getAll: () => api.get('/forms'),
+  updateStatus: (id, status) => api.put(`/forms/${id}/status`, { status }),
+};
+
 // Notifications API
 export const notificationsAPI = {
   getAll: (params) => api.get('/notifications', { params }),

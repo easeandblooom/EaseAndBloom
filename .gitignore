@@ -25,3 +25,6 @@ yarn.lock
 *.njsproj
 *.sln
 *.sw?
+
+# Untouched originals of photos. This repository is public: keep them out of it.
+photo-originals/

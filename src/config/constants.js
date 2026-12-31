@@ -10,3 +10,29 @@ export const PODCAST_LINKS = {
 };
 
 export const PODCAST_URL = PODCAST_LINKS.spotify;
+
+// "Join free" opens the app with its sign-up box already showing (the app reads ?join=1).
+export const JOIN_URL = `${WEB_APP_URL.replace(/\/$/, "")}/?join=1`;
+
+export const CONTACT_EMAIL = "hello@easeandbloom.org";
+
+export const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://www.instagram.com/_easeandbloom" },
+  { label: "X", href: "https://x.com/_easeandbloom" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/easeandbloom/" },
+  { label: "Facebook", href: "https://www.facebook.com/share/15H6CWb3tW/" },
+];
+
+// Where the Donate button goes. Paste the public link of the giving page here (never a secret key).
+// The once/monthly switch only shows when there is a link for both.
+export const DONATION = {
+  provider: "Paystack", // shown as "Secure payment with ..."
+  onceUrl: "",
+  monthlyUrl: "",
+};
+
+// Visitors get "email us" buttons instead of the forms until the server is set up for them
+// (RESEND_API_KEY, RESEND_NEWSLETTER_SEGMENT_ID and MAIL_FROM). Then change false to true.
+// Ask Didi first. The local test version always shows the forms.
+const FORMS_READY = false;
+export const FORMS_OPEN = FORMS_READY || import.meta.env.DEV;

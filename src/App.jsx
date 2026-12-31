@@ -1,59 +1,33 @@
-import './App.css';
-import { BrowserRouter as Router } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
-import AnimatedRoutes from './components/AnimatedRoutes';
-import { useState, useEffect } from 'react';
-import LoadingScreen from './components/LoadingScreen';
-import CookieConsent from './components/CookieConsent';
-import { Snowfall } from './components/Christmas';
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Snowfall } from "./components/Christmas";
+import Layout from "./components/site/Layout";
+import BigSisterForm from "./pages/BigSisterForm";
+import BigSisterRules from "./pages/BigSisterRules";
+import Donate from "./pages/Donate";
+import GetInvolved from "./pages/GetInvolved";
+import HomePage from "./pages/HomePage";
+import Impact from "./pages/Impact";
+import OurStory from "./pages/OurStory";
+import VolunteerForm from "./pages/VolunteerForm";
 
-function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2000); // 2s loading
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return <LoadingScreen />;
-  }
-
+export default function App() {
   return (
-    <Router>
-      <div className="App">
-        <AnimatedRoutes />
-        <CookieConsent />
-        <Snowfall />
-        
-        {/* Toast notifications */}
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 4000,
-            style: {
-              background: '#363636',
-              color: '#fff',
-            },
-            success: {
-              duration: 3000,
-              iconTheme: {
-                primary: '#10B981',
-                secondary: '#fff',
-              },
-            },
-            error: {
-              duration: 5000,
-              iconTheme: {
-                primary: '#EF4444',
-                secondary: '#fff',
-              },
-            },
-          }}
-        />
-      </div>
-    </Router>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/our-story" element={<OurStory />} />
+          <Route path="/impact" element={<Impact />} />
+          <Route path="/donate" element={<Donate />} />
+          <Route path="/get-involved" element={<GetInvolved />} />
+          <Route path="/get-involved/big-sister" element={<BigSisterForm />} />
+          <Route path="/get-involved/big-sister-rules" element={<BigSisterRules />} />
+          <Route path="/get-involved/volunteer" element={<VolunteerForm />} />
+        </Route>
+        {/* Old links (/blog, /blog/..., /share-story, /waitlist) and mistyped addresses go home */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Snowfall />
+    </BrowserRouter>
   );
 }
-
-export default App;
