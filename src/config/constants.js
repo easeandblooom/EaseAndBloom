@@ -31,8 +31,16 @@ export const DONATION = {
   monthlyUrl: "https://paystack.shop/pay/81-4-kqgfo",
 };
 
-// Visitors get "email us" buttons instead of the forms until the server is set up for them
-// (RESEND_API_KEY, RESEND_NEWSLETTER_SEGMENT_ID and MAIL_FROM). Then change false to true.
-// Ask Didi first. The local test version always shows the forms.
-const FORMS_READY = false;
-export const FORMS_OPEN = FORMS_READY || import.meta.env.DEV;
+// The buttons open these Google Forms, owned by the Ease & Bloom Google account.
+// hl=en keeps Google's own buttons in English wherever the visitor is.
+const googleForm = (id) => `https://docs.google.com/forms/d/e/${id}/viewform?hl=en`;
+export const GOOGLE_FORMS = {
+  bigSister: googleForm("1FAIpQLSf4HsAlaJy9I1ttmEsNHkHEQgKvkBTYUazy6MvWsPh3A4PsEg"),
+  volunteer: googleForm("1FAIpQLScNKiKDXsFrHeQnbsXie9MUEuuhkETS6Vn0vIDpXBntpIGqlg"),
+  partner: googleForm("1FAIpQLSfaAahvQNO7Er6VNlfSzjP4Zemw9qFxQAPmodZjkX61278Y1g"),
+  newsletter: googleForm("1FAIpQLScdTiTRearBubB8aOonxPtDhEWC8l7GJTEPmRDttE2eeoORUg"),
+};
+
+// The website's own forms, for later. They need RESEND_API_KEY, RESEND_NEWSLETTER_SEGMENT_ID and
+// MAIL_FROM on the server first. Ask Didi, then change false to true and they replace the Google Forms.
+export const FORMS_OPEN = false;

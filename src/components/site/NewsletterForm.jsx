@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, FORMS_OPEN } from "../../config/constants";
+import { CONTACT_EMAIL, FORMS_OPEN, GOOGLE_FORMS } from "../../config/constants";
 import { looksLikeEmail, sendForm } from "../../services/forms";
-import EmailButton from "./EmailButton";
 import Field, { SpamTrap } from "./Field";
 
 export default function NewsletterForm({ id }) {
@@ -37,9 +36,10 @@ export default function NewsletterForm({ id }) {
   if (!FORMS_OPEN) {
     return (
       <div className="col" style={{ gap: 12, width: "100%" }}>
-        <EmailButton subject="Please add me to the newsletter" note="Free. One email a week. Ask by email:">
+        <a className="b" href={GOOGLE_FORMS.newsletter}>
           Send me the next one
-        </EmailButton>
+        </a>
+        <p className="note">Free. One email a week. Unsubscribe anytime.</p>
       </div>
     );
   }

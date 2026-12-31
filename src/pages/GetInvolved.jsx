@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { FORMS_OPEN } from "../config/constants";
-import EmailButton from "../components/site/EmailButton";
+import { FORMS_OPEN, GOOGLE_FORMS } from "../config/constants";
 import PartnerForm from "../components/site/PartnerForm";
 import Section from "../components/site/Section";
 
@@ -42,9 +41,9 @@ export default function GetInvolved() {
                 Apply as a Big Sister
               </Link>
             ) : (
-              <EmailButton subject="I'd like to be a Big Sister" note="Email us and we'll tell you what happens next:">
+              <a className="b" href={GOOGLE_FORMS.bigSister}>
                 Apply as a Big Sister
-              </EmailButton>
+              </a>
             )}
             <Link className="l" to="/get-involved/big-sister-rules">
               Read our rules for keeping girls safe
@@ -62,9 +61,9 @@ export default function GetInvolved() {
                 Volunteer
               </Link>
             ) : (
-              <EmailButton subject="I'd like to volunteer" note="Tell us by email:">
+              <a className="b" href={GOOGLE_FORMS.volunteer}>
                 Volunteer
-              </EmailButton>
+              </a>
             )}
           </div>
         </div>
@@ -93,9 +92,10 @@ export default function GetInvolved() {
           ) : (
             <div className="pt">
               <h3 className="t-item">Tell us who you are and what you have in mind</h3>
-              <EmailButton subject="Partner with Ease & Bloom" note="That's all we need to begin:">
+              <p>That&apos;s all we need to begin.</p>
+              <a className="b" href={GOOGLE_FORMS.partner}>
                 Start a partnership
-              </EmailButton>
+              </a>
             </div>
           )}
         </div>
