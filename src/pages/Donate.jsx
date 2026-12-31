@@ -29,6 +29,16 @@ function GiveBox() {
           </button>
         </div>
       )}
+      {/* Paystack's page opens on "Weekly" and a link can't change that, so say it before she goes there */}
+      {canChoose && (
+        <div role="status">
+          {monthly && (
+            <p className="heads-up">
+              On the next page, change <strong>Interval</strong> to <strong>Monthly</strong>. It starts on Weekly.
+            </p>
+          )}
+        </div>
+      )}
       {CAN_GIVE_ONLINE ? (
         <a className="b big" href={(canChoose && monthly) || !onceUrl ? monthlyUrl : onceUrl}>
           Donate

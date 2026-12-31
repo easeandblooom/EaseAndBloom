@@ -27,8 +27,8 @@ export const SOCIAL_LINKS = [
 // The once/monthly switch only shows when there is a link for both.
 export const DONATION = {
   provider: "Paystack", // shown as "Secure payment with ..."
-  onceUrl: "",
-  monthlyUrl: "",
+  onceUrl: "https://paystack.shop/pay/m5-z1nenxs",
+  monthlyUrl: "https://paystack.shop/pay/81-4-kqgfo",
 };
 
 // Visitors get "email us" buttons instead of the forms until the server is set up for them
