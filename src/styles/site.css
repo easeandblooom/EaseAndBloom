@@ -20,7 +20,7 @@ body { margin: 0; background: #35152f; }
 
 /* Type */
 .site :is(h1, h2, h3) { font-family: var(--title); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
-.site .t-hero { font-size: clamp(46px, 6vw, 84px); }
+.site .t-hero { font-size: clamp(46px, 6vw, 84px); line-height: 1; }
 .site .t-donate { font-size: clamp(42px, 5.6vw, 76px); }
 .site .t-quote { font-size: clamp(40px, 6vw, 84px); max-width: 900px; }
 .site .t-xl { font-size: clamp(38px, 5.2vw, 72px); max-width: 960px; }
