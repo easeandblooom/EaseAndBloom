@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Snowfall } from "./components/Christmas";
+import { Confetti } from "./components/NewYear";
 import Layout from "./components/site/Layout";
 import BigSisterForm from "./pages/BigSisterForm";
 import BigSisterRules from "./pages/BigSisterRules";
@@ -27,7 +27,7 @@ export default function App() {
         {/* Old links (/blog, /blog/..., /share-story, /waitlist) and mistyped addresses go home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Snowfall />
+      <Confetti />
     </BrowserRouter>
   );
 }

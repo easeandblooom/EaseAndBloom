@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { CONTACT_EMAIL, PRIVACY_POLICY_URL, SOCIAL_LINKS, TERMS_URL } from "../../config/constants";
 import { openCookieSettings } from "../../lib/metaPixel";
-import { SantaHat, SnowToggle } from "../Christmas";
+import { ConfettiToggle, PartyHat } from "../NewYear";
 import CookieConsent from "../CookieConsent";
 import JoinButton from "./JoinButton";
 import NewsletterForm from "./NewsletterForm";
@@ -50,7 +50,7 @@ function Header() {
         <Link className="brand" to="/" onClick={close} aria-label="Ease & Bloom, home">
           <span className="relative block">
             <img src="/images/logo-icon.svg" alt="" />
-            <SantaHat className="w-[46%] left-[30%] -top-[13%]" />
+            <PartyHat className="w-[46%] left-[28%] -top-[31%]" />
           </span>
           <img src="/images/logo-name.svg" alt="" />
         </Link>
@@ -108,14 +108,14 @@ function Footer({ newsletter }) {
           </div>
         </div>
         <div className="ft-legal">
-          <span>© 2026 Ease &amp; Bloom</span>
+          <span>© {new Date().getFullYear()} Ease &amp; Bloom</span>
           <div>
             <a href={PRIVACY_POLICY_URL}>Privacy Policy</a>
             <a href={TERMS_URL}>Terms of Service</a>
             <button type="button" onClick={openCookieSettings}>
               Cookie settings
             </button>
-            <SnowToggle />
+            <ConfettiToggle />
           </div>
         </div>
       </div>
